@@ -1,0 +1,12 @@
+{"request_id": "req-0001", "path": "/v1/books?updated_from=2025-01-01&updated_to=2025-01-31", "accept_encoding": null, "upstream_ms": 2644, "exception": "EncoderNotFound: no encoder for Accept-Encoding: None", "status": 500}
+{"request_id": "req-0002", "path": "/v1/books?updated_from=2025-01-01&updated_to=2025-01-31", "accept_encoding": "gzip", "upstream_ms": 2644, "status": 200}
+{"request_id": "req-0003", "path": "/v1/books?updated_from=2025-01-01&updated_to=2025-01-31&page=1&page_size=100", "accept_encoding": null, "upstream_ms": 1474, "exception": "EncoderNotFound: no encoder for Accept-Encoding: None", "status": 500}
+{"request_id": "req-0004", "path": "/v1/books?updated_from=2025-01-01&updated_to=2025-01-31&page=1&page_size=100", "accept_encoding": "gzip", "upstream_ms": 1474, "status": 200}
+{"request_id": "req-0005", "path": "/v1/books?updated_from=2025-01-01&updated_to=2025-03-31", "accept_encoding": null, "upstream_ms": 7600, "status": 504}
+{"request_id": "req-0006", "path": "/v1/books?updated_from=2025-01-01&updated_to=2025-03-31", "accept_encoding": "gzip", "upstream_ms": 7600, "status": 504}
+{"request_id": "req-0007", "path": "/v1/books?updated_from=2025-01-01&updated_to=2025-03-31&page=1&page_size=100", "accept_encoding": null, "upstream_ms": 2300, "exception": "EncoderNotFound: no encoder for Accept-Encoding: None", "status": 500}
+{"request_id": "req-0008", "path": "/v1/books?updated_from=2025-01-01&updated_to=2025-03-31&page=1&page_size=100", "accept_encoding": "gzip", "upstream_ms": 2300, "status": 200}
+{"request_id": "req-0009", "path": "/v1/books?updated_from=2025-01-01&updated_to=2025-12-31", "accept_encoding": null, "upstream_ms": 28840, "status": 504}
+{"request_id": "req-0010", "path": "/v1/books?updated_from=2025-01-01&updated_to=2025-12-31", "accept_encoding": "gzip", "upstream_ms": 28840, "status": 504}
+{"request_id": "req-0011", "path": "/v1/books?updated_from=2025-01-01&updated_to=2025-12-31&page=1&page_size=100", "accept_encoding": null, "upstream_ms": 5840, "status": 504}
+{"request_id": "req-0012", "path": "/v1/books?updated_from=2025-01-01&updated_to=2025-12-31&page=1&page_size=100", "accept_encoding": "gzip", "upstream_ms": 5840, "status": 504}
