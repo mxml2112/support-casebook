@@ -53,5 +53,19 @@ class CaseTest(unittest.TestCase):
         self.assertEqual(saved, self.server.log)
 
 
+class WindowValidationTest(unittest.TestCase):
+    def test_nonpositive_days_raise_before_yielding(self):
+        for days in (0, -1):
+            with self.subTest(days=days):
+                with self.assertRaisesRegex(ValueError, 'days must be positive'):
+                    next(windows(*YEAR, days))
+
+    def test_one_day_windows_include_each_endpoint(self):
+        start, end = MONTH[0], MONTH[0].replace(day=3)
+        parts = list(windows(start, end, 1))
+        self.assertEqual(parts, [(start.replace(day=day), start.replace(day=day))
+                                 for day in (1, 2, 3)])
+
+
 if __name__ == '__main__':
     unittest.main()

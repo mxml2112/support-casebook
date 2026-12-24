@@ -49,7 +49,9 @@ def get(port: int, window: tuple[date, date], gzip_header: bool, page: int | Non
 
 
 def windows(start: date, end: date, days: int) -> Iterator[tuple[date, date]]:
-    """Split a period into consecutive windows that do not overlap."""
+    """Split a period into nonoverlapping windows; days must be positive."""
+    if days <= 0:
+        raise ValueError('days must be positive')
     while start <= end:
         last = min(start + timedelta(days=days - 1), end)
         yield start, last
