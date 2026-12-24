@@ -45,6 +45,12 @@ class CaseTest(unittest.TestCase):
         for header in (None, '', 'identity', 'gzip;q=0', 'br'):
             self.assertFalse(accepts_gzip(header), header)
 
+    def test_explicit_gzip_wins_over_wildcard_in_any_order(self):
+        for header in ('*;q=0, gzip', 'gzip, *;q=0', 'identity, *;q=0, gzip;q=1'):
+            self.assertTrue(accepts_gzip(header), header)
+        for header in ('*, gzip;q=0', 'gzip;q=0, *', 'br, *, gzip;q=0'):
+            self.assertFalse(accepts_gzip(header), header)
+
     def test_published_table_and_log_match_the_code(self):
         here = Path(__file__).parent
         table = '\n'.join('| ' + ' | '.join(map(str, row)) + ' |' for row in matrix(self.port))

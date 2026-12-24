@@ -34,12 +34,15 @@ class EncoderNotFound(Exception):
 
 
 def accepts_gzip(header: str | None) -> bool:
-    """Say whether an Accept-Encoding header allows gzip."""
+    """Say whether an Accept-Encoding header allows gzip. An explicit gzip entry wins over "*"."""
+    allowed: dict[str, bool] = {}
     for part in (header or '').split(','):
         name, _, params = part.partition(';')
-        if name.strip().lower() in ('gzip', '*'):
-            return params.replace(' ', '').lower() not in ('q=0', 'q=0.0', 'q=0.00', 'q=0.000')
-    return False
+        name = name.strip().lower()
+        if name in ('gzip', '*'):
+            # setdefault: if a coding is listed twice, the first entry still decides, as before.
+            allowed.setdefault(name, params.replace(' ', '').lower() not in ('q=0', 'q=0.0', 'q=0.00', 'q=0.000'))
+    return allowed.get('gzip', allowed.get('*', False))
 
 
 def serialize(payload: Any, accept_encoding: str | None) -> bytes:
